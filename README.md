@@ -23,12 +23,13 @@ Scheduler → Logger init → Transform Message (vars.entrada) → Transform Mes
 
 O caso normal foi executado localmente no Anypoint Studio, com Mule Server 4.13.2 EE, produzindo `Name`, `External_Id__c`, `CNPJ__c`, `Email__c`, `Phone` e `Active__c` conforme o esperado.
 
+Também foi validado o caso com e-mail e telefone nulos: a saída manteve `Email__c: null` e `Phone: null`, sem inventar valores e sem quebrar a transformação.
+
 ## Próximos passos
 
-1. Testar e-mail e telefone nulos.
-2. Criar testes MUnit.
-3. Ler clientes do MySQL local do Lab 00.
-4. Expor ou consumir uma API de integração.
-5. Enviar para uma org Salesforce de estudo com OAuth 2.0 e upsert por `External_Id__c`.
+1. Criar testes MUnit.
+2. Ler clientes do MySQL local do Lab 00.
+3. Expor ou consumir uma API de integração.
+4. Enviar para uma org Salesforce de estudo com OAuth 2.0 e upsert por `External_Id__c`.
 
 > Nenhum dado sensível deve ser versionado neste repositório.
