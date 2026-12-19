@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="transformar-cliente-account" doc:id="57ee00c4-2c25-49ac-ae63-23b3995edf8a" >
+		<ee:transform doc:name="Transform Message" doc:id="3c7b7fd3-0056-4c37-be30-a609714bea87" >
+			<ee:message />
+			<ee:variables >
+				<ee:set-variable variableName="dadosTransformados" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    // Remove espaços das extremidades; preserva null sem inventar valor.
+    Name: if (vars.entrada.cliente.razaoSocial != null)
+              trim(vars.entrada.cliente.razaoSocial)
+          else
+              null,
+
+    // Chave externa: base para idempotência em um futuro upsert.
+    External_Id__c: vars.entrada.cliente.codigo,
+
+    // Mantém somente os dígitos do CNPJ; preserva null.
+    CNPJ__c: if (vars.entrada.cliente.documento != null)
+                 vars.entrada.cliente.documento replace /[^0-9]/ with ""
+             else
+                 null,
+
+    // Normaliza o e-mail para minúsculas; preserva null.
+    Email__c: if (vars.entrada.cliente.email != null)
+                  lower(vars.entrada.cliente.email)
+              else
+                  null,
+
+    // Não inventa telefone quando a origem vem nula.
+    Phone: vars.entrada.cliente.telefone,
+
+    // Preserva o tipo booleano original.
+    Active__c: vars.entrada.cliente.ativo
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+	</sub-flow>
+</mule>

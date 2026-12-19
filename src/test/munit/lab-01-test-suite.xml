@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mule xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+    xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
     xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
     xmlns="http://www.mulesoft.org/schema/mule/core"
     xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
     http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
-    http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+    http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
     <munit:config name="lab-01-test-suite.xml"/>
     <munit:test name="transformar-cliente-account-normal-test" description="Transforma cliente normal para Salesforce Account" doc:name="Cliente normal">
         <munit:behavior>
@@ -24,7 +25,7 @@
             <munit-tools:assert-that expression="#[vars.dadosTransformados.Active__c]" is="#[MunitTools::equalTo(true)]" doc:name="Active true"/>
         </munit:validation>
     </munit:test>
-    <munit:test name="transformar-cliente-account-nulos-test" description="Preserva email e telefone nulos sem inventar valores" doc:name="Email e telefone nulos">
+	<munit:test name="transformar-cliente-account-nulos-test" description="Preserva email e telefone nulos sem inventar valores" doc:name="Email e telefone nulos">
         <munit:behavior>
             <set-variable variableName="entrada" value="#[{ cliente: { codigo: 'CLI-1001', razaoSocial: ' Padaria Pão Dourado LTDA ', documento: '12.345.678/0001-90', email: null, telefone: null, ativo: true } }]" doc:name="Set entrada nulos"/>
         </munit:behavior>

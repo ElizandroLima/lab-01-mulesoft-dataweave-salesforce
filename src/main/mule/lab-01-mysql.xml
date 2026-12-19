@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="lab-01-mysql-flow" doc:id="7ce61087-1223-4ee0-a82d-7f46ad21b328" >
+		<scheduler doc:name="Scheduler" doc:id="d27cbba0-95dd-4f73-8fa0-da0fca9540ab" >
+			<scheduling-strategy >
+				<fixed-frequency frequency="60000" startDelay="10" timeUnit="SECONDS"/>
+			</scheduling-strategy>
+		</scheduler>
+		<logger level="INFO" doc:name="inicio" doc:id="d2f678d3-aad5-43c3-a9f0-74523dd4f4da" message="inicio"/>
+		<db:select doc:name="Select cliente CLI-1001" doc:id="d557aedb-a918-4d82-b190-6674be170384" config-ref="Database_Config_MySql">
+			<db:sql ><![CDATA[SELECT codigo, razao_social, cnpj, email, telefone, ativo
+FROM clientes
+WHERE codigo = :codigo]]></db:sql>
+			<db:input-parameters ><![CDATA[#[#[{codigo: 'CLI-1001'}]]]]></db:input-parameters>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="ac399fc3-addd-44ee-9dcc-cc186fab54c4" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="entrada" ><![CDATA[%dw 2.0
+output application/java
+---
+{
+    cliente: {
+        codigo: payload[0].codigo,
+        razaoSocial: payload[0].razao_social,
+        documento: payload[0].cnpj,
+        email: payload[0].email,
+        telefone: payload[0].telefone,
+        ativo: (payload[0].ativo == true) or (payload[0].ativo == 1)
+    }
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="45569152-3dda-47f4-9fec-0bfcfd9605ec" name="transformar-cliente-account"/>
+		<logger level="INFO" doc:name="Logger" doc:id="271ef281-5a68-4305-bf10-c3187d3f780a" message="#[vars.dadosTransformados]"/>
+	</flow>
+</mule>

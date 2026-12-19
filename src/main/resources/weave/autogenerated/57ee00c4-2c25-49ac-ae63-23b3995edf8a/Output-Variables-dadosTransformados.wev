@@ -1,0 +1,11 @@
+%dw 2.0
+
+type auto_57ee00c4_2c25_49ac_ae63_23b3995edf8a_Output_Variables_dadosTransformados = {|
+  Name: Null, 
+  External_Id__c: Null, 
+  CNPJ__c: Null, 
+  Email__c: Null, 
+  Phone: Null, 
+  Active__c: Null
+|}
+

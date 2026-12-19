@@ -4,7 +4,7 @@
 	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
-	<flow name="lab-01Flow1" doc:id="e1f930a2-6d1e-436d-8c9a-5bfdeba0bff2" initialState="started" maxConcurrency="1">
+	<flow name="lab-01Flow1" doc:id="e1f930a2-6d1e-436d-8c9a-5bfdeba0bff2" initialState="stopped" maxConcurrency="1">
 		<scheduler doc:name="Scheduler" doc:id="eddaa24e-f510-49f7-9d55-2a04b334310b" >
 			<scheduling-strategy >
 				<fixed-frequency startDelay="10" timeUnit="SECONDS"/>
@@ -33,43 +33,4 @@ output application/json
 		<flow-ref doc:name="Flow Reference -&gt; transformar-cliente-account" doc:id="3e287472-6ce8-4d5a-b1ee-24a560976237" name="transformar-cliente-account"/>
 		<logger level="INFO" doc:name="Logger" doc:id="a90e068f-4b96-414e-b4fc-5a8f1dc6d44f" message="#[vars.dadosTransformados]"/>
 	</flow>
-	<sub-flow name="transformar-cliente-account" doc:id="60798d6a-363b-4472-bc89-36cd849f63f0" >
-		<ee:transform doc:name="Transform Message" doc:id="c1491370-017c-4aa9-9827-6e108d4f27aa">
-			<ee:message>
-			</ee:message>
-			<ee:variables>
-				<ee:set-variable variableName="dadosTransformados"><![CDATA[%dw 2.0
-output application/json
----
-{
-    // Remove espaços das extremidades; preserva null sem inventar valor.
-    Name: if (vars.entrada.cliente.razaoSocial != null)
-              trim(vars.entrada.cliente.razaoSocial)
-          else
-              null,
-
-    // Chave externa: base para idempotência em um futuro upsert.
-    External_Id__c: vars.entrada.cliente.codigo,
-
-    // Mantém somente os dígitos do CNPJ; preserva null.
-    CNPJ__c: if (vars.entrada.cliente.documento != null)
-                 vars.entrada.cliente.documento replace /[^0-9]/ with ""
-             else
-                 null,
-
-    // Normaliza o e-mail para minúsculas; preserva null.
-    Email__c: if (vars.entrada.cliente.email != null)
-                  lower(vars.entrada.cliente.email)
-              else
-                  null,
-
-    // Não inventa telefone quando a origem vem nula.
-    Phone: vars.entrada.cliente.telefone,
-
-    // Preserva o tipo booleano original.
-    Active__c: vars.entrada.cliente.ativo
-}]]></ee:set-variable>
-			</ee:variables>
-		</ee:transform>
-	</sub-flow>
 </mule>
