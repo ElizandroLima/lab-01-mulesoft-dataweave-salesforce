@@ -1,0 +1,13 @@
+%dw 2.0
+
+type auto_60798d6a_363b_4472_bc89_36cd849f63f0_Input_Variables_entrada = {|
+  cliente: {|
+    codigo: String, 
+    razaoSocial: String, 
+    documento: String, 
+    email: String, 
+    telefone: Null, 
+    ativo: Boolean
+  |}
+|}
+

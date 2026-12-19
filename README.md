@@ -33,3 +33,32 @@ Também foi validado o caso com e-mail e telefone nulos: a saída manteve `Email
 4. Enviar para uma org Salesforce de estudo com OAuth 2.0 e upsert por `External_Id__c`.
 
 > Nenhum dado sensível deve ser versionado neste repositório.
+
+## Resultado validado
+
+O caso normal foi executado localmente no Anypoint Studio, com Mule Server
+4.13.2 EE, produzindo `Name`, `External_Id__c`, `CNPJ__c`, `Email__c`,
+`Phone` e `Active__c` conforme o esperado.
+
+A transformação foi extraída para o sub-flow reutilizável
+`transformar-cliente-account`, sem mudar o resultado do fluxo principal.
+
+## Testes MUnit
+
+A suite `src/test/munit/lab-01-test-suite.xml` cobre a transformação com
+2 testes e 10 assertions:
+
+- **Cliente normal:** razão social sem espaços nas extremidades, código em
+  `External_Id__c`, CNPJ somente com dígitos, e-mail em minúsculas, telefone
+  nulo preservado e `Active__c` booleano.
+- **E-mail e telefone nulos:** `Email__c` e `Phone` permanecem `null`, sem
+  valores inventados, mantendo o nome sem espaços e `Active__c` booleano.
+
+Resultado no Anypoint Studio: **Run 2/2, Errors 0, Failures 0**.
+
+## Próximos passos
+
+1. Ler clientes do MySQL local do Lab 00.
+2. Expor ou consumir uma API de integração.
+3. Enviar para uma org Salesforce de estudo com OAuth 2.0 e upsert por
+   `External_Id__c`.

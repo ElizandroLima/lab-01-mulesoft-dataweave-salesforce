@@ -30,11 +30,15 @@ output application/json
 }]]></ee:set-variable>
 			</ee:variables>
 		</ee:transform>
-		<ee:transform doc:name="Transform Message" doc:id="c1491370-017c-4aa9-9827-6e108d4f27aa" >
-			<ee:message >
+		<flow-ref doc:name="Flow Reference -&gt; transformar-cliente-account" doc:id="3e287472-6ce8-4d5a-b1ee-24a560976237" name="transformar-cliente-account"/>
+		<logger level="INFO" doc:name="Logger" doc:id="a90e068f-4b96-414e-b4fc-5a8f1dc6d44f" message="#[vars.dadosTransformados]"/>
+	</flow>
+	<sub-flow name="transformar-cliente-account" doc:id="60798d6a-363b-4472-bc89-36cd849f63f0" >
+		<ee:transform doc:name="Transform Message" doc:id="c1491370-017c-4aa9-9827-6e108d4f27aa">
+			<ee:message>
 			</ee:message>
-			<ee:variables >
-				<ee:set-variable variableName="dadosTransformados" ><![CDATA[%dw 2.0
+			<ee:variables>
+				<ee:set-variable variableName="dadosTransformados"><![CDATA[%dw 2.0
 output application/json
 ---
 {
@@ -67,6 +71,5 @@ output application/json
 }]]></ee:set-variable>
 			</ee:variables>
 		</ee:transform>
-		<logger level="INFO" doc:name="Logger" doc:id="a90e068f-4b96-414e-b4fc-5a8f1dc6d44f" message="#[vars.dadosTransformados]"/>
-	</flow>
+	</sub-flow>
 </mule>
